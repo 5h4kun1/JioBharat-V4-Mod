@@ -1,0 +1,34 @@
+# Firmware binaries (distributed via GitHub Releases v1.0-stock-firmware)
+firmware_release/
+clean_base/
+backups/
+*.bin
+!flasher/t117_fdl1_mod_safe.bin
+!flasher/fdl_src/t117_fdl1_dump.bin
+!bootrom/brom.bin
+
+# Build artifacts & unpacked dumps
+build/mmires/
+build/verify_unpack*/
+build/os/*.bin
+mmires_unpacked/audio/
+mmires_unpacked/fonts/
+mmires_unpacked/images/
+mmires_unpacked/other_data/
+mmires_unpacked/strings/
+mmires_unpacked/mmires_manifest.json
+ftl_filesystems/sys_fs_extracted/
+ftl_filesystems/userdata_extracted/
+ftl_filesystems/*.img
+ftl_filesystems/ftl_manifest.json
+
+# Compiler / Python / OS intermediates
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.d
+obj*/
+flasher/logs/
+.DS_Store
+Thumbs.db

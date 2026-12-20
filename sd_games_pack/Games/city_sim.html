@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=128, initial-scale=1.0">
+<title>Tiny City Sim</title>
+<style>
+body{margin:0;padding:4px;background:#000;color:#fff;font-family:sans-serif;font-size:10px;}
+.hdr{border-bottom:1px solid #555;padding-bottom:2px;margin-bottom:4px;font-weight:bold;text-align:center;}
+.stat{background:#111;border:1px solid #444;padding:3px;margin-bottom:4px;line-height:1.35;}
+.log{color:#ccc;font-size:9px;min-height:22px;margin-bottom:4px;}
+button{width:100%;margin:2px 0;padding:4px 2px;background:#000;color:#fff;border:1px solid #fff;font-size:10px;font-weight:bold;}
+button:focus{background:#fff;color:#000;}
+a{color:#aaa;font-size:9px;display:block;text-align:center;margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="hdr">TINY CITY SIM</div>
+<div class="stat" id="st">Loading...</div>
+<div class="log" id="lg">Build your city!</div>
+<button onclick="act('home')">+House ($40) +10 Pop</button>
+<button onclick="act('farm')">+Farm ($50) +15 Food</button>
+<button onclick="act('pow')">+Power ($70) +20 Pwr</button>
+<button onclick="act('shop')">+Shop ($90) +$25/yr</button>
+<button onclick="nextYr()">NEXT YEAR &gt;&gt;</button>
+<a href="index.html">&lt; Back to Arcade</a>
+<script>
+var yr=1, cash=180, pop=10, homes=1, farms=1, pwr=1, shops=0, hap=80;
+function upd(msg){
+  var foodCap=farms*20, pwrCap=pwr*25, tax=pop*2 + shops*25;
+  document.getElementById('st').innerHTML=
+    'Yr:'+yr+' | $'+cash+'<br>'+
+    'Pop:'+pop+' | Hap:'+hap+'%<br>'+
+    'H:'+homes+' F:'+farms+'('+foodCap+') P:'+pwr+'('+pwrCap+') S:'+shops+'<br>'+
+    'Est Tax: +$'+tax+'/yr';
+  if(msg) document.getElementById('lg').innerHTML=msg;
+}
+function act(t){
+  if(t=='home'){if(cash<40){upd('Need $40!');return;}cash-=40;homes++;pop+=10;upd('Built House (+10 Pop)');}
+  if(t=='farm'){if(cash<50){upd('Need $50!');return;}cash-=50;farms++;upd('Built Farm (+20 Food)');}
+  if(t=='pow'){if(cash<70){upd('Need $70!');return;}cash-=70;pwr++;upd('Built Power (+25 Pwr)');}
+  if(t=='shop'){if(cash<90){upd('Need $90!');return;}cash-=90;shops++;upd('Built Shop (+$25/yr)');}
+}
+function nextYr(){
+  yr++;
+  var foodNeed=pop, pwrNeed=homes*5+shops*10;
+  var foodOk=(farms*20>=foodNeed), pwrOk=(pwr*25>=pwrNeed);
+  var inc=pop*2 + shops*25 - (pwr*5);
+  var note='Year '+yr+': +$'+inc;
+  if(!foodOk){hap-=15;pop=Math.max(5,pop-5);note='Food shortage! -15% Hap';}
+  else if(!pwrOk){hap-=12;note='Blackout! Build Power!';}
+  else{hap=Math.min(100,hap+5);if(homes*15>pop) pop+=3;}
+  cash+=inc;
+  if(hap<=0){upd('CITY COLLAPSED! Reload.');return;}
+  upd(note);
+}
+upd('Welcome, Mayor!');
+</script>
+</body>
+</html>

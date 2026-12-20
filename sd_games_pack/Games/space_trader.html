@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=128, initial-scale=1.0">
+<title>Space Trader</title>
+<style>
+body{margin:0;padding:4px;background:#000;color:#fff;font-family:sans-serif;font-size:10px;}
+.hdr{border-bottom:1px solid #555;padding-bottom:2px;margin-bottom:4px;font-weight:bold;text-align:center;}
+.box{background:#111;border:1px solid #444;padding:3px;margin-bottom:4px;line-height:1.3;}
+.msg{color:#ccc;font-size:9px;min-height:20px;margin-bottom:3px;}
+button{width:48%;margin:1%;padding:4px 1px;background:#000;color:#fff;border:1px solid #fff;font-size:9px;font-weight:bold;}
+button.full{width:98%;}
+button:focus{background:#fff;color:#000;}
+a{color:#aaa;font-size:9px;display:block;text-align:center;margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="hdr">SPACE TRADER</div>
+<div class="box" id="st"></div>
+<div class="msg" id="mg">Buy low, sell high!</div>
+<div id="mkt"></div>
+<button class="full" onclick="warp()">WARP NEXT PLANET (-10 Fuel)</button>
+<button class="full" onclick="refuel()">BUY FUEL (+20 for $15)</button>
+<a href="index.html">&lt; Back to Arcade</a>
+<script>
+var planets=['Earth','Mars','Ceres','Europa','Titan'];
+var goods=['Ore','Tech','Meds'];
+var loc=0, day=1, cash=120, fuel=40, cap=10;
+var inv=[0,0,0], pr=[20,60,35];
+function roll(){
+  pr[0]=15+Math.floor(Math.random()*30);
+  pr[1]=45+Math.floor(Math.random()*65);
+  pr[2]=25+Math.floor(Math.random()*45);
+}
+function used(){return inv[0]+inv[1]+inv[2];}
+function draw(m){
+  document.getElementById('st').innerHTML=
+    planets[loc]+' | Day '+day+'<br>$'+cash+' | Fuel:'+fuel+' | Cargo:'+used()+'/'+cap;
+  if(m) document.getElementById('mg').innerHTML=m;
+  var h='';
+  for(var i=0;i<3;i++){
+    h+='<button onclick="buy('+i+')">Buy '+goods[i]+' $'+pr[i]+'</button>';
+    h+='<button onclick="sell('+i+')">Sell '+goods[i]+' ('+inv[i]+')</button>';
+  }
+  document.getElementById('mkt').innerHTML=h;
+}
+function buy(i){
+  if(used()>=cap){draw('Cargo full!');return;}
+  if(cash<pr[i]){draw('Not enough $!');return;}
+  cash-=pr[i]; inv[i]++; draw('Bought 1 '+goods[i]);
+}
+function sell(i){
+  if(inv[i]<=0){draw('None to sell');return;}
+  inv[i]--; cash+=pr[i]; draw('Sold '+goods[i]+' +$'+pr[i]);
+}
+function refuel(){
+  if(cash<15){draw('Need $15!');return;}
+  cash-=15; fuel+=20; draw('+20 Fuel');
+}
+function warp(){
+  if(fuel<10){draw('Out of fuel! Buy fuel.');return;}
+  fuel-=10; day++; loc=(loc+1)%planets.length; roll();
+  var ev='Arrived at '+planets[loc];
+  if(Math.random()<0.18 && cash>=20){cash-=15;ev='Pirates! Lost $15';}
+  draw(ev);
+}
+roll(); draw('Trade across 5 worlds!');
+</script>
+</body>
+</html>

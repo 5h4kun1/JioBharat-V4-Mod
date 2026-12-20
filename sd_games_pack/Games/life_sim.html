@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=128, initial-scale=1.0">
+<title>Pocket Life</title>
+<style>
+body{margin:0;padding:4px;background:#000;color:#fff;font-family:sans-serif;font-size:10px;}
+.hdr{border-bottom:1px solid #555;padding-bottom:2px;margin-bottom:4px;font-weight:bold;text-align:center;}
+.box{background:#111;border:1px solid #444;padding:3px;margin-bottom:4px;line-height:1.35;}
+.msg{color:#ccc;font-size:9px;min-height:20px;margin-bottom:3px;}
+button{width:100%;margin:2px 0;padding:4px 2px;background:#000;color:#fff;border:1px solid #fff;font-size:10px;font-weight:bold;}
+button:focus{background:#fff;color:#000;}
+a{color:#aaa;font-size:9px;display:block;text-align:center;margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="hdr">POCKET LIFE SIM</div>
+<div class="box" id="st"></div>
+<div class="msg" id="mg">Live smart, get rich!</div>
+<button onclick="doAct('work')">WORK (+Pay, -25 Eng)</button>
+<button onclick="doAct('study')">STUDY ($20, +1 Skill)</button>
+<button onclick="doAct('invest')">INVEST ($100, +$18/d)</button>
+<button onclick="doAct('rest')">SLEEP (+55 Eng, +10 HP)</button>
+<a href="index.html">&lt; Back to Arcade</a>
+<script>
+var day=1, cash=60, hp=100, eng=100, sk=1, inv=0;
+function draw(m){
+  var pay=18+sk*12;
+  document.getElementById('st').innerHTML=
+    'Day:'+day+' | $'+cash+'<br>HP:'+hp+' | Eng:'+eng+'<br>Skill:'+sk+' ($'+pay+'/job) | Inv:'+inv;
+  if(m) document.getElementById('mg').innerHTML=m;
+}
+function tick(m){
+  day++; cash += inv*18;
+  if(eng<=0){hp-=15;eng=10;m='Exhausted! -15 HP';}
+  if(hp<=0){draw('GAME OVER! Reload page.');return;}
+  draw(m);
+}
+function doAct(a){
+  if(hp<=0) return;
+  if(a=='work'){
+    var pay=18+sk*12; cash+=pay; eng-=25;
+    tick('Worked: +$'+pay);
+  }
+  if(a=='study'){
+    if(cash<20){draw('Need $20!');return;}
+    cash-=20; eng-=20; sk++;
+    tick('Skill up to Lv '+sk+'!');
+  }
+  if(a=='invest'){
+    if(cash<100){draw('Need $100!');return;}
+    cash-=100; inv++;
+    tick('Bought asset (+$18/day)');
+  }
+  if(a=='rest'){
+    eng=Math.min(100,eng+55); hp=Math.min(100,hp+10);
+    tick('Rested well!');
+  }
+}
+draw('Start your journey!');
+</script>
+</body>
+</html>

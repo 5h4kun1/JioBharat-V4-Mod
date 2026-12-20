@@ -1,0 +1,373 @@
+{
+  "base_image": "<REPO_ROOT>\\clean_base\\13_user_img_ap_threadx.bin",
+  "output_image": "<REPO_ROOT>\\build\\os\\13_user_img_ap_threadx_mod.bin",
+  "base_file_size": 16777216,
+  "dhtb_payload_size": "0xA8CEA0",
+  "old_payload_sha256": "cc55619ba73b2e2e53964ace086eb88a4c3d73c60578152a86d35659757f138b",
+  "new_payload_sha256": "84c50667186dded17f6bc03b865d56f824ec8cc11e1c648a9e80396f0652648e",
+  "symbols": {
+    "mod_parse_idle_hook": "0x8833015C",
+    "str_eq": "0x883301C0",
+    "mod_show_toast": "0x883301E0",
+    "mod_save_nv": "0x88330238",
+    "mod_ensure_loaded": "0x88330264",
+    "mod_force_stop_share": "0x883302E4",
+    "mod_toggle_data_69": "0x88330320",
+    "s_msg_afs_lock": "0x883304E0",
+    "s_msg_data_on": "0x883304F6",
+    "s_msg_data_off": "0x88330506",
+    "s_msg_sh_off": "0x88330517",
+    "s_msg_sh_on": "0x8833052D",
+    "s_msg_afs_off": "0x88330542",
+    "s_msg_afs_on": "0x88330555",
+    "s_msg_cam_off": "0x88330567",
+    "s_msg_ps_on": "0x88330577",
+    "mod_toggle_share_696": "0x889C6D00",
+    "mod_toggle_afs_80085143": "0x889C6D90",
+    "mod_is_camera_blocked": "0x889C6DF4",
+    "mod_is_pdp_blocked": "0x889C6E18",
+    "mod_toggle_power_save": "0x889C6E50",
+    "mod_is_agps_blocked": "0x889C6F24",
+    "s_code_data": "0x889C6F3C",
+    "s_code_teth": "0x889C6F43",
+    "s_code_afs": "0x889C6F4B",
+    "s_msg_ps_off": "0x889C6F58"
+  },
+  "patches": [
+    {
+      "name": "cave_.text.cave_play",
+      "va": "0x8833015C",
+      "file_offset": "0x33015C",
+      "size": 576,
+      "orig_hex": "2de9f043b1b08846002481463c210ea82e942f943094abf536ea00252c949a262d9428a8b5f13efc2c22e7a11da8abf51aea38226846efa1abf514ea4846b2f77df80746bdf8ae0028a91438adf8ae00bdf8a6001438adf8a600304662f202f201208df8b9000520199002202f961290adf8544087b16846cdf8b0d0cbf5c4fc0021adf8b4000eab2caa2ea8b0f15dfd28b1022803d003e01da82c90eee701254846fff757ff4846fff789ff404603f029f931b02846bde8f0832de9f047002516468ab00c4607464ff00108b2f736f88246d6a0abf5aee94ff22201601a8c427dd01bdc4ef202018c42a4eb010077d00cdc022c21d06ff46040c44218d1d548abf598e93846cff5d6fa16e000f6e270b0f5005033d001280ad112e0032822d0a0f51060f43844d001285ad0052859d0c948abf580e94ff000080ab04046bde8f087c648abf576e9c5a05146abf572e951463846fff754ff08b1cf4800e0cf48abf568e9e9e7ce48abf564e9ce493846cc4bcd4a88310095b7f1a9f9dde7444930780a78904208d1c848abf554e9fff7d2fe3846cff58ffad1e149788842ccd1c348abf548e9fff7fbfe504603f0f8f8c3e7c048abf53ee9fff7bdfefff7f0fe3846cff578fa504603f0c3f8504603f037fb044600780028ded021466ce1bee1bbe1b2e1afe100004a494f4144534c4f473a207372635f737472203d202573202c206b65795f737472203d20257300004a494f4144534c4f473a206664203d20257300004a494f4144534c4f473a204572726f72207372635f737472206f7220",
+      "new_hex": "10b5044618b30378232b20d14378232b1dd1104900f026f840b100f0d3f80e4c0520a0470620a047012010bd0b49204600f018f810b196f2b5f5f0e70849204600f010f80028f0d096f2f4f5e7e70020ebe700bf3c6f9c8813f80f88436f9c884b6f9c880138013910f8013f11f8012f03b11ab99b1a5842584170479342f3d00020704730b595b008aa00231546c15c09b1172b19d1adf81c3014aa02eb43020024adf81e4022f8304c0a4b0695984723462146cde90444cde90244cde90044054c06aaa04715b030bd22f8021b0133dde700bf83f60f88f7f82d88074b07b50df107011b79064803f007038df80730044b984703b05df804fb00bf002c728108000b009dbd948830b585b0184c257915f0100529d117480df10701164b8df80750984708b18df807509df8073003f0070343f010032371052363710f23a37123799a071ebf01220c4b5a7723795b070bd541f28833002402a8cde90234084b9847084b01212046984705b030bd00bf002c728108000b00b9bc948800b1718145ba4d8889ba4d8808b5094b9847022801d1084b9847084b9847084b002283f8fe20074a137903f0f703137108bd00bf98954d8890954d88abc0518800bb7181002c728170b5fff79fff164c207910f0010004d01448bde87040fff753bf2379124e134d13f0020f237908d003f0fd0323717077a847fff771ff0e48ebe71b0701d5fff7c1ff2379012043f0020323717077a847084b00209847fff75fff0748d9e700bf002c7281e004338800b171817fc29588f6043388a15e4b8806053388",
+      "description": "Compiled .text.cave_play (576 B)"
+    },
+    {
+      "name": "cave_.rodata.cave_play",
+      "va": "0x883304E0",
+      "file_offset": "0x3304E0",
+      "size": 168,
+      "orig_hex": "4a494f4144534c4f473a204d4d494150495f506c61794a696f41647328293a204372656174696e67204a696f41647320506c61792057696e646f772e2e2e00001c1e3c8844003a005c006a0069006f006100640073005c0065006e006400630061006c006c002e006a0070006700000044003a005c006a0069006f006100640073005c00730063007200650065006e0075006e006c006f0063006b002e006a007000670000000000",
+      "new_hex": "414653204d6f64653a2044617461204c6f636b6564004d6f62696c6520446174613a204f4e004d6f62696c6520446174613a204f464600496e7465726e65742053686172696e673a204f464600496e7465726e65742053686172696e673a204f4e004146532053616665204d6f64653a204f4646004146532053616665204d6f64653a204f4e0043616d6572612044697361626c656400506f77657220536176696e673a204f4e00",
+      "description": "Compiled .rodata.cave_play (168 B)"
+    },
+    {
+      "name": "cave_.text.cave_jpl",
+      "va": "0x889C6D00",
+      "file_offset": "0x9C6D00",
+      "size": 568,
+      "orig_hex": "4ff00008b4f77ddb04000ed0daf8040004280ed0052811d0062814d0072817d008281ad009281dd021e0954814f730cc1de0944814f72ccc0c3417e0924814f728cc143412e0914814f722cc1c340de08f4814f71ecc243408e08e4814f718cc2c3403e08c4814f714cc343425468b4e0024a14605eb840701a8394614f77cc8019850f8040c10b38548019914f700cc844a58460199fdf797fe804651466846b7f7f6d880484146dde9003214f7f0cb684614f76ac8b06838b17c4814f7e8cbb06814f7becb0020b060c6f80c9000213a680123384652f8042c009187f548f701a814f752c8641c022cc3db4046dfe061703d0030000000666e3d006c743d004a494f4144534c4f47204a696f4164734a706c48747470436c69656e743a3a67657452657155726928293a2052657475726e69672055524c20257300dc57a7882058a78838f43c88c4549c881859a7887c57a788c058a7886458a7887059a7884a494f4144534c4f473a204a696f4164734a706c48747470436c69656e743a3a7772697465494d5349546f46696c6528293a204572726f7220256400c459a788785aa788bc5aa788b45ba788185aa7885c5ba788005ba7880c5ca7884a494f4144534c4f473a204a696f4164734a706c48747470436c69656e743a3a777269746542504944546f46696c6528293a204572726f7220256400605ca788687474703a2f2f6170692e6a696f2e636f6d2f76322f75736572732f6d653f6170702d6e616d653d524a494c5f4a696f4164735f4b61694f53000000",
+      "new_hex": "10b569f5aff2184c2379da0704d51748bde8104069f564b2207910f0080003d069f5e0f21248f3e723799b0709d5237903f0fd0323710f4b58770f4b984769f57bf2237943f0080323710c4b984730f0020301d00a4b98470a4b98470a4b022098470a48d4e700bf002c7281e00433881705338800b171817fc2958898954d8890954d8815c05188e0954d882d05338838b569f567f2114c207910f001050ad0237903f0fe03237169f546f20c48bde8384069f515b269f595f22379012043f003032371074b5877074b9847074b2846984769f531f20648e9e700bf002c72814205338800b171817fc29588a15e4b885505338808b569f535f2054b187910f0010003d0034869f5ebf1012008bd00bf002c72816705338810b5044669f522f284b10a4a1379db070ed4137913f0020007d023682c2b07d11079c0f3c00080f0010010bd2046fce70120fae7002c7281f7b569f507f22c4b2c4e1a792c4d12f0040f22d01a790024684602f0fb021a7159799b7901944a1e062aa3f1050294bf0f460527382a4ff47a7228bf0f2353430093b04739462046a84769f5cdf11d4869f59ef1204603b0f0bd1b4a4df2d8600024127fd1b2013a062a92bf597105225a71164ad2f83827a2f59c5108398142684697bf4ff47a710f22b2fbf1f2d2b29a711a7942f004021a7141f28833cde90034b04701212046a84769f59df1084869f56ef10120cee7002c728145ba4d8889ba4d88586f9c8800a7708100a070817705338808b569f59df1024b187900f0010008bd002c7281",
+      "description": "Compiled .text.cave_jpl (568 B)"
+    },
+    {
+      "name": "cave_.rodata.cave_jpl",
+      "va": "0x889C6F3C",
+      "file_offset": "0x9C6F3C",
+      "size": 48,
+      "orig_hex": "687474703a2f2f6d6572637572792e616b616d61697a65642e6e65742f6a696f6164732f6a706c2f6366672f6a706c2e",
+      "new_hex": "2323363923230023233639362a2a00232338303038353134332a2a00506f77657220536176696e673a204f4646000000",
+      "description": "Compiled .rodata.cave_jpl (48 B)"
+    },
+    {
+      "name": "kill_MMIAPI_PlayJioAds",
+      "va": "0x88330146",
+      "file_offset": "0x330146",
+      "size": 4,
+      "orig_hex": "10b50446",
+      "new_hex": "00207047",
+      "description": "Stub MMIAPI_PlayJioAds to return 0 (no CallEnd/Unlock ads)"
+    },
+    {
+      "name": "kill_JioAds_getConfigReqUri",
+      "va": "0x889C6C90",
+      "file_offset": "0x9C6C90",
+      "size": 4,
+      "orig_hex": "10b586b0",
+      "new_hex": "704700bf",
+      "description": "Stub JioAds HTTP config URL builder (jpl.json already overwritten)"
+    },
+    {
+      "name": "stub_JioCinema_Entry",
+      "va": "0x88105A62",
+      "file_offset": "0x105A62",
+      "size": 4,
+      "orig_hex": "10b5564c",
+      "new_hex": "00207047",
+      "description": "Stub JioCinema_Entry -> return 0 (removed from Main Menu)"
+    },
+    {
+      "name": "stub_JioSaavn_Entry",
+      "va": "0x88141602",
+      "file_offset": "0x141602",
+      "size": 4,
+      "orig_hex": "10b50e4c",
+      "new_hex": "00207047",
+      "description": "Stub JioSaavn_Entry -> return 0 (removed from Main Menu)"
+    },
+    {
+      "name": "stub_JioPay_Entry",
+      "va": "0x889A19BE",
+      "file_offset": "0x9A19BE",
+      "size": 4,
+      "orig_hex": "70b58cb0",
+      "new_hex": "00207047",
+      "description": "Stub JioPay_Entry -> return 0 (removed from Main Menu)"
+    },
+    {
+      "name": "stub_JioCloud_Entry",
+      "va": "0x882EDF3C",
+      "file_offset": "0x2EDF3C",
+      "size": 4,
+      "orig_hex": "54480021",
+      "new_hex": "00207047",
+      "description": "Stub JioCloud_Entry -> return 0 (removed from Main Menu)"
+    },
+    {
+      "name": "stub_JioPhotos_Entry",
+      "va": "0x882EDCD6",
+      "file_offset": "0x2EDCD6",
+      "size": 4,
+      "orig_hex": "062010b5",
+      "new_hex": "00207047",
+      "description": "Stub JioPhotos_Entry -> return 0 (removed from Main Menu)"
+    },
+    {
+      "name": "stub_JioKidsMode_Entry",
+      "va": "0x88924176",
+      "file_offset": "0x924176",
+      "size": 4,
+      "orig_hex": "10b5da4c",
+      "new_hex": "00207047",
+      "description": "Stub JioKidsMode_Entry -> return 0 (removed from Main Menu)"
+    },
+    {
+      "name": "stub_JioTracker_get_longlat",
+      "va": "0x884AE2E0",
+      "file_offset": "0x4AE2E0",
+      "size": 4,
+      "orig_hex": "2de9f34f",
+      "new_hex": "00207047",
+      "description": "Block [JioTracker] cell-ID/MCC/MNC/location exfiltration"
+    },
+    {
+      "name": "stub_FindMyDevice_win",
+      "va": "0x884AF15C",
+      "file_offset": "0x4AF15C",
+      "size": 4,
+      "orig_hex": "7cb51049",
+      "new_hex": "00207047",
+      "description": "Block FindMyDevice remote locate/ring handler"
+    },
+    {
+      "name": "mainmenu_table_debloat",
+      "va": "0x885BCB90",
+      "file_offset": "0x5BCB90",
+      "size": 456,
+      "orig_hex": "130000001300004093020040c300004039c8988800000000070000001200004094020040c30000403dc898880000000005000000620b004095020040c300004035c8988800000000a400000001003040ad010040c30000406dc8988800000000a200000001002e4098020040c300004061c8988800000000a700000001003740af010040c300004075c8988800000000a800000003003840b0010040c300004079c8988800000000a500000001003140ab010040c300004069c8988800000000a600000001003440a4020040c300004071c8988800000000a100000001002d4097020040c30000405dc8988800000000a300000001002f409d020040c300004065c8988800000000020000007e0b004096020040c30000404dc898880000000003000000150000409a020040c300004049c89888000000002b000000860e00409c020040c300004059c89888000000009a000000080e00409f020040c3000040a1c798880000000001000000fc0d0040a0020040c300004055c898880000000022000000880c0040a2020040c300004051c898880000000029000000660b0040a3020040c300004041c898880000000083000000c80000409b020040c300004045c8988800000000",
+      "new_hex": "130000001300004093020040c300004039c8988800000000070000001200004094020040c30000403dc898880000000005000000620b004095020040c300004035c898880000000001000000fc0d0040a0020040c300004055c898880000000029000000660b0040a3020040c300004041c898880000000083000000c80000409b020040c300004045c89888000000002b000000860e00409c020040c300004059c898880000000022000000880c0040a2020040c300004051c898880000000003000000150000409a020040c300004049c8988800000000020000007e0b004096020040c30000404dc8988800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "description": "Compact Main Menu from 19 -> 10 clean keypad tools (removed all 8 Jio apps + Browser)"
+    },
+    {
+      "name": "mainmenu_cnt_df1c",
+      "va": "0x8813DF1C",
+      "file_offset": "0x13DF1C",
+      "size": 4,
+      "orig_hex": "4ff01308",
+      "new_hex": "4ff00a08",
+      "description": "MainMenu loop count 19 -> 10 (0x8813DF04)"
+    },
+    {
+      "name": "mainmenu_cnt_df74",
+      "va": "0x8813DF74",
+      "file_offset": "0x13DF74",
+      "size": 2,
+      "orig_hex": "1323",
+      "new_hex": "0a23",
+      "description": "MainMenu lookup count 19 -> 10 (0x8813DF70)"
+    },
+    {
+      "name": "mainmenu_cnt_dfda",
+      "va": "0x8813DFDA",
+      "file_offset": "0x13DFDA",
+      "size": 2,
+      "orig_hex": "1325",
+      "new_hex": "0a25",
+      "description": "MainMenu init count 19 -> 10 (0x8813DFD0)"
+    },
+    {
+      "name": "mainmenu_cnt_dfea",
+      "va": "0x8813DFEA",
+      "file_offset": "0x13DFEA",
+      "size": 4,
+      "orig_hex": "c0f11300",
+      "new_hex": "c0f10a00",
+      "description": "MainMenu filtered count base 19 -> 10 (0x8813DFD0)"
+    },
+    {
+      "name": "usbshare_bug1_ip_type",
+      "va": "0x8851C072",
+      "file_offset": "0x51C072",
+      "size": 8,
+      "orig_hex": "cde91921d0f82415",
+      "new_hex": "d0f82415cde91921",
+      "description": "Fix MMIUSBSHARE_ConnectPDP dropping setting_item_ptr->ip_type"
+    },
+    {
+      "name": "usbshare_bug2_ipv6_dualstack",
+      "va": "0x8851BFD6",
+      "file_offset": "0x51BFD6",
+      "size": 4,
+      "orig_hex": "a6f02bf0",
+      "new_hex": "06f7abfe",
+      "description": "Fix HandleUsbSharePdpMsg: call USBSHARE_Start_v4v6 (0x88422D30) instead of v4-only 0x889C2030"
+    },
+    {
+      "name": "tramp_parse_idle",
+      "va": "0x889C6C94",
+      "file_offset": "0x9C6C94",
+      "size": 32,
+      "orig_hex": "04aaa9a114f7fac8044602a87ff762f105aab3a103a814f7f2c80246aff60401",
+      "new_hex": "0fb505a869f560f2002803d0bde80f40c8f437b0bde80f409df80000c7f418b7",
+      "description": "Trampoline for MMIAPIDIAL_ParseIdle -> mod_parse_idle_hook"
+    },
+    {
+      "name": "hook_MMIAPIDIAL_ParseIdle",
+      "va": "0x8828EAE0",
+      "file_offset": "0x28EAE0",
+      "size": 4,
+      "orig_hex": "9df80000",
+      "new_hex": "38f3d8b0",
+      "description": "Hook MMIAPIDIAL_ParseIdle to intercept ##69##, ##696**, ##80085143**"
+    },
+    {
+      "name": "tramp_pdp_active",
+      "va": "0x889C6CB4",
+      "file_offset": "0x9C6CB4",
+      "size": 30,
+      "orig_hex": "01a888f588f002aa684601a988f596f0694620467ff7fcf6684614f7dcc8",
+      "new_hex": "0fb500f0aff8002803d0bde80f4000207047bde80f40feb50400eef6b2b7",
+      "description": "Trampoline for MMIAPIPDP_Active -> mod_is_pdp_blocked (preserves VoLTE/SMS)"
+    },
+    {
+      "name": "hook_MMIAPIPDP_Active",
+      "va": "0x884B5C32",
+      "file_offset": "0x4B5C32",
+      "size": 4,
+      "orig_hex": "feb50400",
+      "new_hex": "11f13fb0",
+      "description": "Gate non-IMS PDP activation when Data OFF or AFS0 ON"
+    },
+    {
+      "name": "tramp_cam_photo",
+      "va": "0x889C6CD4",
+      "file_offset": "0x9C6CD4",
+      "size": 30,
+      "orig_hex": "14f7d8c803a814f7d6c802a814f7d2c8216851f8040c002802d0a34814f7",
+      "new_hex": "0fb500f08df8002803d0bde80f4000207047bde80f4010b588b03af71a9b",
+      "description": "Trampoline for MMIAPIDC_OpenPhotoWin -> mod_is_camera_blocked"
+    },
+    {
+      "name": "hook_MMIAPIDC_OpenPhotoWin",
+      "va": "0x88101322",
+      "file_offset": "0x101322",
+      "size": 4,
+      "orig_hex": "10b588b0",
+      "new_hex": "c5f0d79c",
+      "description": "Block Photo Camera when AFS0 ON"
+    },
+    {
+      "name": "tramp_cam_video",
+      "va": "0x88105A66",
+      "file_offset": "0x105A66",
+      "size": 30,
+      "orig_hex": "0320e060b0f19dfb08b101200ae052f1c4f938b122f2a5f901280bd0e068",
+      "new_hex": "0fb5c1f0c4d9002803d0bde80f4000207047bde80f4010b588b0fbf78abc",
+      "description": "Trampoline for MMIAPIDC_OpenVideoWin -> mod_is_camera_blocked"
+    },
+    {
+      "name": "hook_MMIAPIDC_OpenVideoWin",
+      "va": "0x88101394",
+      "file_offset": "0x101394",
+      "size": 4,
+      "orig_hex": "10b588b0",
+      "new_hex": "04f067bb",
+      "description": "Block Video Camera when AFS0 ON"
+    },
+    {
+      "name": "tramp_cam_dc_hw",
+      "va": "0x88141606",
+      "file_offset": "0x141606",
+      "size": 36,
+      "orig_hex": "0320206074f1cdfd08b1012006e016f1f4fb18b12068032808d000e0206000210548bde8",
+      "new_hex": "0fb585f0f4db002803d0bde80f4000207047bde80f4070b54ef6fc06c8f2701679f72fba",
+      "description": "Trampoline for MMIDC_OpenDC -> mod_is_camera_blocked (blocks factory test cam)"
+    },
+    {
+      "name": "hook_MMIDC_OpenDC",
+      "va": "0x880BAA84",
+      "file_offset": "0x0BAA84",
+      "size": 4,
+      "orig_hex": "70b5374e",
+      "new_hex": "86f0bfbd",
+      "description": "Block MMIDC_OpenDC when AFS0 ON"
+    },
+    {
+      "name": "tramp_cam_dv_hw",
+      "va": "0x8814162C",
+      "file_offset": "0x14162C",
+      "size": 36,
+      "orig_hex": "08309ff1cfbcbde81040fdf138bd0000d48e3a88002b71811e002d40240000400f002d00",
+      "new_hex": "0fb585f0e1db002803d0bde80f4000207047bde80f4070b54ef6fc06c8f270167af723bb",
+      "description": "Trampoline for MMIDC_OpenDV -> mod_is_camera_blocked"
+    },
+    {
+      "name": "hook_MMIDC_OpenDV",
+      "va": "0x880BBC92",
+      "file_offset": "0x0BBC92",
+      "size": 4,
+      "orig_hex": "70b5514e",
+      "new_hex": "85f0cbbc",
+      "description": "Block MMIDC_OpenDV when AFS0 ON"
+    },
+    {
+      "name": "tramp_agps_mdt",
+      "va": "0x88141654",
+      "file_offset": "0x141654",
+      "size": 30,
+      "orig_hex": "534141564e5f4c4f47494e5d2046756e6374696f6e202573204c494e4520",
+      "new_hex": "0fb585f065dc002803d0bde80f4000207047bde80f40feb50c465ef0a3b8",
+      "description": "Trampoline for ATC_ProcessAgpsMdtInfoInd -> mod_is_agps_blocked"
+    },
+    {
+      "name": "hook_ATC_ProcessAgpsMdtInfoInd",
+      "va": "0x8819F7B4",
+      "file_offset": "0x19F7B4",
+      "size": 4,
+      "orig_hex": "feb50c46",
+      "new_hex": "a1f74ebf",
+      "description": "Block AGPS MDT location responses when AFS0 ON"
+    },
+    {
+      "name": "settings_power_save_label",
+      "va": "0x881B8474",
+      "file_offset": "0x1B8474",
+      "size": 4,
+      "orig_hex": "770b0040",
+      "new_hex": "2d0c0040",
+      "description": "Set Display Settings item text to existing MMIRES 'Power saving mode' (0x40000C2D)"
+    },
+    {
+      "name": "settings_power_save_action",
+      "va": "0x8845FC8A",
+      "file_offset": "0x45FC8A",
+      "size": 8,
+      "orig_hex": "6148012300221946",
+      "new_hex": "67f1e1f005e000bf",
+      "description": "Wire Display Settings action to mod_toggle_power_save() (persists in NV 0x000B0008)"
+    }
+  ],
+  "total_patch_entries": 37,
+  "total_bytes_patched": 2144
+}
